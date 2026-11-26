@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect, useCallback } from 'react';
+import React, { useState, useMemo } from 'react';
 import { 
   Header, 
   Hero, 
@@ -14,18 +14,14 @@ import {
   WishlistDrawer,
   DataProtectionModal
 } from './components';
-import { CATEGORY_LABELS, PRODUCTS as INITIAL_PRODUCTS } from './data/products';
+import { CATEGORY_LABELS, PRODUCTS } from './data/products';
 import { Product, Category, StockType, Currency, CartItem } from './types';
 import { Sparkles, Filter } from 'lucide-react';
-import { collection, getDocs, addDoc } from 'firebase/firestore';
-import { db } from './lib/firebase';
 
 export default function App() {
-  const [products, setProducts] = useState<Product[]>(INITIAL_PRODUCTS);
-  
   const [currentCategory, setCurrentCategory] = useState<Category>('todos');
   const [stockFilter, setStockFilter] = useState<'todos' | 'inmediato' | 'por_pedido'>('todos');
-  const [currency, setCurrency] = useState<Currency>('BRL');
+  const currency: Currency = 'USD';
   const [searchQuery, setSearchQuery] = useState('');
 
   // Cart & Wishlist State
@@ -64,45 +60,9 @@ export default function App() {
     setTimeout(() => setToastMessage(null), 3000);
   };
 
-  // Fetch products from Firebase with automatic fallback/seeding
-  const fetchProducts = useCallback(async () => {
-    try {
-      const querySnapshot = await getDocs(collection(db, 'products'));
-      if (querySnapshot.empty) {
-        // Auto-seed initial products if collection is empty
-        console.log("Catálogo vacío en Firestore. Sembrando productos iniciales...");
-        for (const prod of INITIAL_PRODUCTS) {
-          const { id, ...data } = prod;
-          await addDoc(collection(db, 'products'), data);
-        }
-        const seededSnapshot = await getDocs(collection(db, 'products'));
-        const prods: Product[] = [];
-        seededSnapshot.forEach(doc => {
-          prods.push({ id: doc.id, ...doc.data() } as Product);
-        });
-        setProducts(prods.length > 0 ? prods : INITIAL_PRODUCTS);
-      } else {
-        const prods: Product[] = [];
-        querySnapshot.forEach(doc => {
-          prods.push({ id: doc.id, ...doc.data() } as Product);
-        });
-        setProducts(prods);
-      }
-    } catch (error) {
-      console.warn("Firestore inaccesible o en modo local, usando catálogo base:", error);
-      if (products.length === 0) {
-        setProducts(INITIAL_PRODUCTS);
-      }
-    }
-  }, [products.length]);
-
-  useEffect(() => {
-    fetchProducts();
-  }, [fetchProducts]);
-
   // Filtered products calculation
   const filteredProducts = useMemo(() => {
-    return products.filter((product) => {
+    return PRODUCTS.filter((product) => {
       // Category check
       if (currentCategory !== 'todos' && product.category !== currentCategory) {
         return false;
@@ -121,7 +81,7 @@ export default function App() {
       }
       return true;
     });
-  }, [products, currentCategory, stockFilter, searchQuery]);
+  }, [currentCategory, stockFilter, searchQuery]);
 
   // Cart Actions
   const handleAddToCart = (product: Product) => {
@@ -227,8 +187,6 @@ export default function App() {
             setCurrentCategory(cat);
             window.scrollTo({ top: 500, behavior: 'smooth' });
           }}
-          currency={currency}
-          onChangeCurrency={setCurrency}
           cartCount={cart.reduce((sum, item) => sum + item.quantity, 0)}
           wishlistCount={wishlist.length}
           onOpenCart={() => setIsCartOpen(true)}

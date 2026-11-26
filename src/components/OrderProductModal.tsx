@@ -71,11 +71,10 @@ export const OrderProductModal: React.FC<OrderProductModalProps> = ({
 🛍️ *PRODUTO:*
 • *Código / ID:* ${product.id}
 • *Nome:* ${product.name}
-• *Descrição:* ${product.description}
-${selectedSize ? `• *Tamanho:* ${selectedSize}\n` : ''}${selectedColor ? `• *Cor:* ${selectedColor}\n` : ''}• *Quantidade:* ${quantity}
+${product.description ? `• *Descrição:* ${product.description}\n` : ''}${selectedSize ? `• *Tamanho:* ${selectedSize}\n` : ''}${selectedColor ? `• *Cor:* ${selectedColor}\n` : ''}• *Quantidade:* ${quantity}
 • *Preço Unitário:* ${formattedUnit}
 • *Total do Pedido:* ${formattedTotal}
-• *Disponibilidade:* ${product.stockType === 'inmediato' ? '⚡ Stock Imediato' : '📦 Sob Pedido'}
+• *Disponibilidade:* ${product.stockType === 'inmediato' ? '⚡ Stock Imediato' : '📦 Sob Pedido'}${typeof product.stockCount === 'number' ? ` (${product.stockCount} disponíveis)` : ''}
 ${productNotes.trim() ? `• *Observações do Cliente:* ${productNotes.trim()}\n` : ''}
 📍 *ENDEREÇO DE ENTREGA:*
 ${address.trim()}
@@ -176,12 +175,18 @@ ${address.trim()}
 
           {/* Product Summary Card (Pre-filled product info) */}
           <div className="bg-white/5 border border-white/10 rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row gap-4 items-start sm:items-center">
-            <img
-              src={product.image}
-              alt={product.name}
-              className="w-20 h-20 sm:w-24 sm:h-24 object-cover rounded-xl border border-white/10 shadow-md shrink-0"
-              referrerPolicy="no-referrer"
-            />
+            {product.image ? (
+              <img
+                src={product.image}
+                alt={product.name}
+                className="w-20 h-20 sm:w-24 sm:h-24 object-cover rounded-xl border border-white/10 shadow-md shrink-0"
+                referrerPolicy="no-referrer"
+              />
+            ) : (
+              <div className="w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center rounded-xl border border-white/10 text-center text-[10px] text-slate-400 shrink-0">
+                Foto será adicionada
+              </div>
+            )}
             <div className="flex-1 space-y-1.5 w-full">
               <div className="flex items-center justify-between flex-wrap gap-1">
                 <span className="text-[10px] font-mono bg-white/10 px-2 py-0.5 rounded text-rose-300 font-bold">
@@ -199,7 +204,12 @@ ${address.trim()}
               </div>
 
               <h3 className="font-bold text-sm text-white">{product.name}</h3>
-              <p className="text-[11px] text-slate-300 line-clamp-2">{product.description}</p>
+              {typeof product.stockCount === 'number' && (
+                <p className="text-[11px] text-emerald-300">{product.stockCount} disponíveis</p>
+              )}
+              {product.description && (
+                <p className="text-[11px] text-slate-300 line-clamp-2">{product.description}</p>
+              )}
               
               <div className="flex items-center justify-between pt-1">
                 <span className="text-xs text-slate-400">Preço Unitário:</span>

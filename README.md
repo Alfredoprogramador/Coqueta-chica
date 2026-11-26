@@ -18,3 +18,9 @@ View your app in AI Studio: https://ai.studio/apps/863fc68b-03b8-4439-a0ef-ce77f
 2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
 3. Run the app:
    `npm run dev`
+
+## Product catalog
+
+The storefront reads its catalog from `src/data/products.ts`, not Firestore.
+To change products, update that file and rebuild and deploy the site.
+Existing Firestore data is not deleted by this configuration.

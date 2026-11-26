@@ -59,12 +59,16 @@ ${selectedSize ? `• *Tamanho:* ${selectedSize}\n` : ''}${selectedColor ? `• 
 
         {/* Product Image Side */}
         <div className="md:w-1/2 relative bg-slate-950/60 min-h-[300px] flex items-center justify-center p-6 border-b md:border-b-0 md:border-r border-white/10">
-          <img
-            src={product.image}
-            alt={product.name}
-            className="w-full h-full max-h-[420px] object-cover rounded-2xl shadow-2xl border border-white/10"
-            referrerPolicy="no-referrer"
-          />
+          {product.image ? (
+            <img
+              src={product.image}
+              alt={product.name}
+              className="w-full h-full max-h-[420px] object-cover rounded-2xl shadow-2xl border border-white/10"
+              referrerPolicy="no-referrer"
+            />
+          ) : (
+            <span className="text-sm text-slate-400">Foto será adicionada</span>
+          )}
           <button
             onClick={() => onToggleWishlist(product)}
             className={`absolute top-4 left-4 p-2.5 rounded-full shadow-lg border backdrop-blur-md transition-all ${
@@ -93,6 +97,12 @@ ${selectedSize ? `• *Tamanho:* ${selectedSize}\n` : ''}${selectedColor ? `• 
                 </span>
               )}
 
+              {typeof product.stockCount === 'number' && (
+                <span className="text-xs font-semibold text-emerald-300">
+                  {product.stockCount} disponíveis
+                </span>
+              )}
+
               <span className="text-xs font-mono font-bold text-slate-400">
                 Cód: {product.id}
               </span>
@@ -100,11 +110,13 @@ ${selectedSize ? `• *Tamanho:* ${selectedSize}\n` : ''}${selectedColor ? `• 
 
             {/* Title & Price */}
             <div>
-              <div className="flex items-center text-amber-300 gap-1 text-xs mb-1">
-                <Star className="w-4 h-4 fill-amber-300" />
-                <span className="font-bold text-slate-200">{product.rating}</span>
-                <span className="text-slate-400">({product.reviewsCount} avaliações)</span>
-              </div>
+              {product.reviewsCount > 0 && (
+                <div className="flex items-center text-amber-300 gap-1 text-xs mb-1">
+                  <Star className="w-4 h-4 fill-amber-300" />
+                  <span className="font-bold text-slate-200">{product.rating}</span>
+                  <span className="text-slate-400">({product.reviewsCount} avaliações)</span>
+                </div>
+              )}
               <h2 className="text-xl font-serif font-bold text-white leading-snug">{product.name}</h2>
               <div className="mt-1 text-2xl font-bold text-rose-300">
                 {formatPrice(product.priceBRL * quantity, currency)}
@@ -112,7 +124,9 @@ ${selectedSize ? `• *Tamanho:* ${selectedSize}\n` : ''}${selectedColor ? `• 
             </div>
 
             {/* Description */}
-            <p className="text-xs text-slate-300 leading-relaxed font-sans">{product.description}</p>
+            {product.description && (
+              <p className="text-xs text-slate-300 leading-relaxed font-sans">{product.description}</p>
+            )}
 
             {/* Sizes Selection */}
             {product.sizes && product.sizes.length > 0 && (

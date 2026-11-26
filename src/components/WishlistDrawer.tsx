@@ -47,7 +47,13 @@ export const WishlistDrawer: React.FC<WishlistDrawerProps> = ({
           ) : (
             wishlist.map((item) => (
               <div key={item.id} className="flex items-center gap-3 p-3 bg-white/5 backdrop-blur-lg rounded-2xl border border-white/10">
-                <img src={item.image} alt={item.name} className="w-14 h-14 object-cover rounded-xl border border-white/10" />
+                {item.image ? (
+                  <img src={item.image} alt={item.name} className="w-14 h-14 object-cover rounded-xl border border-white/10" />
+                ) : (
+                  <div className="w-14 h-14 flex items-center justify-center rounded-xl border border-white/10 text-center text-[9px] text-slate-400">
+                    Sem foto
+                  </div>
+                )}
                 <div className="flex-1 min-w-0">
                   <h4 className="font-semibold text-xs text-white truncate">{item.name}</h4>
                   <p className="text-xs font-bold text-rose-400">{formatPrice(item.priceBRL, currency)}</p>

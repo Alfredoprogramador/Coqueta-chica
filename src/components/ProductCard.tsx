@@ -38,13 +38,19 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         className="relative aspect-4/3 sm:aspect-1/1 overflow-hidden bg-slate-900/60 cursor-pointer" 
         onClick={handleProductClick}
       >
-        <img
-          src={product.image}
-          alt={product.name}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-          referrerPolicy="no-referrer"
-          loading="lazy"
-        />
+        {product.image ? (
+          <img
+            src={product.image}
+            alt={product.name}
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            referrerPolicy="no-referrer"
+            loading="lazy"
+          />
+        ) : (
+          <div className="w-full h-full flex items-center justify-center text-xs text-slate-400">
+            Foto será adicionada
+          </div>
+        )}
 
         {/* Stock Type Badge */}
         <div className="absolute top-3 left-3 flex flex-col gap-1 z-10">
@@ -57,6 +63,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             <span className="inline-flex items-center gap-1 bg-purple-500/90 backdrop-blur-md text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow-lg">
               <Clock className="w-3 h-3" />
               Sob Pedido
+            </span>
+          )}
+
+          {typeof product.stockCount === 'number' && (
+            <span className="bg-white/90 text-slate-950 text-[9px] font-extrabold px-2.5 py-1 rounded-full shadow-lg">
+              {product.stockCount} disponíveis
             </span>
           )}
 
@@ -115,11 +127,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         <div className="space-y-1.5">
           {/* Rating & Code */}
           <div className="flex items-center justify-between text-xs">
-            <div className="flex items-center text-amber-300 gap-0.5">
-              <Star className="w-3.5 h-3.5 fill-amber-300" />
-              <span className="font-bold text-slate-200 ml-1">{product.rating}</span>
-              <span className="text-slate-400 text-[10px]">({product.reviewsCount})</span>
-            </div>
+            {product.reviewsCount > 0 && (
+              <div className="flex items-center text-amber-300 gap-0.5">
+                <Star className="w-3.5 h-3.5 fill-amber-300" />
+                <span className="font-bold text-slate-200 ml-1">{product.rating}</span>
+                <span className="text-slate-400 text-[10px]">({product.reviewsCount})</span>
+              </div>
+            )}
             <span className="text-[10px] font-mono font-bold text-rose-300 bg-rose-500/10 border border-rose-500/20 px-2 py-0.5 rounded-md">
               Cód: {product.id}
             </span>

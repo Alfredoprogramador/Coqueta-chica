@@ -93,12 +93,18 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
           ) : (
             cartItems.map((item, index) => (
               <div key={index} className="bg-white/5 border border-white/10 p-3.5 rounded-2xl backdrop-blur-md flex gap-3.5 items-center">
-                <img
-                  src={item.product.image}
-                  alt={item.product.name}
-                  className="w-18 h-18 object-cover rounded-xl border border-white/10 shrink-0"
-                  referrerPolicy="no-referrer"
-                />
+                {item.product.image ? (
+                  <img
+                    src={item.product.image}
+                    alt={item.product.name}
+                    className="w-18 h-18 object-cover rounded-xl border border-white/10 shrink-0"
+                    referrerPolicy="no-referrer"
+                  />
+                ) : (
+                  <div className="w-18 h-18 flex items-center justify-center rounded-xl border border-white/10 text-center text-[9px] text-slate-400 shrink-0">
+                    Sem foto
+                  </div>
+                )}
 
                 <div className="flex-1 min-w-0 space-y-1">
                   <h4 className="font-bold text-xs text-white truncate">{item.product.name}</h4>

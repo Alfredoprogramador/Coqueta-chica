@@ -15,13 +15,11 @@ import {
   Home as HomeIcon, 
   User
 } from 'lucide-react';
-import { Category, Currency } from '../types';
+import { Category } from '../types';
 
 interface HeaderProps {
   currentCategory: Category;
   onSelectCategory: (category: Category) => void;
-  currency: Currency;
-  onChangeCurrency: (currency: Currency) => void;
   cartCount: number;
   wishlistCount: number;
   onOpenCart: () => void;
@@ -36,8 +34,6 @@ interface HeaderProps {
 export const Header: React.FC<HeaderProps> = ({
   currentCategory,
   onSelectCategory,
-  currency,
-  onChangeCurrency,
   cartCount,
   wishlistCount,
   onOpenCart,
@@ -149,7 +145,7 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
           </div>
 
-          {/* Right Controls: AI Stylist, Currency, Wishlist, Cart & Admin Access */}
+          {/* Right Controls: AI Stylist, Wishlist, Cart & Admin Access */}
           <div className="flex items-center gap-2 sm:gap-3">
             
             {/* AI Stylist Button */}
@@ -161,24 +157,6 @@ export const Header: React.FC<HeaderProps> = ({
               <Sparkles className="w-3.5 h-3.5 text-rose-300" />
               <span>Asistente IA</span>
             </button>
-
-            {/* Currency Switcher */}
-            <div className="flex items-center bg-white/5 p-1 rounded-xl border border-white/10 text-xs backdrop-blur-md">
-              {(['BRL', 'USD', 'VES'] as Currency[]).map((curr) => (
-                <button
-                  key={curr}
-                  onClick={() => onChangeCurrency(curr)}
-                  className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all ${
-                    currency === curr
-                      ? 'bg-rose-500 text-slate-950 shadow-md font-bold'
-                      : 'text-slate-400 hover:text-white'
-                  }`}
-                  id={`currency-select-${curr}`}
-                >
-                  {curr}
-                </button>
-              ))}
-            </div>
 
             {/* Wishlist Button */}
             <button

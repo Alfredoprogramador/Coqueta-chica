@@ -10,7 +10,7 @@ export type Category =
 
 export type StockType = 'inmediato' | 'por_pedido';
 
-export type Currency = 'BRL' | 'USD' | 'VES';
+export type Currency = 'USD';
 
 export interface Product {
   id: string;
@@ -19,6 +19,7 @@ export interface Product {
   priceBRL: number; // Price in BRL ($50 a $300 BRL range)
   category: Category;
   stockType: StockType;
+  stockCount?: number;
   image: string;
   images?: string[];
   sizes?: string[];

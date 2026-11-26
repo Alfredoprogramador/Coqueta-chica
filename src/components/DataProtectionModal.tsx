@@ -178,7 +178,7 @@ export const DataProtectionModal: React.FC<DataProtectionModalProps> = ({ isOpen
               4. Medidas de Seguridad Informática
             </h3>
             <p className="text-slate-400">
-              Implementamos protocolos de cifrado y estándares de autenticación robustos mediante Firebase de Google Cloud Platform y conexiones seguras HTTPS/TLS para proteger la integridad, confidencialidad e indisponibilidad de la data contra accesos no autorizados.
+              Los pedidos se envían a través de WhatsApp o correo electrónico. Consulta las políticas de privacidad de estos servicios para conocer cómo protegen tus datos.
             </p>
           </div>
 
